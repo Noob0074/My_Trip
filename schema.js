@@ -44,7 +44,8 @@ const userSchema = Joi.object({
         .messages({
             'string.pattern.base': 'Password must contain at least one uppercase, one lowercase, one number, and one special character (@$!%*?&_).',
             'string.min': 'Password must be at least 8 characters long.'
-        })
+        }),
+    confirmPassword: Joi.string().optional()
 });
 
 module.exports = { listingSchema, reviewSchema, userSchema };
