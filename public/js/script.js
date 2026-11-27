@@ -133,6 +133,8 @@ if (reviewSort && reviewsContainer) {
 // Toggle Password Visibility
 const togglePassword = document.getElementById("togglePassword");
 const passwordInput = document.getElementById("password");
+const toggleConfirmPassword = document.getElementById("toggleConfirmPassword");
+const confirmPasswordInput = document.getElementById("confirmPassword");
 
 if (togglePassword && passwordInput) {
     togglePassword.addEventListener("click", function () {
@@ -143,9 +145,6 @@ if (togglePassword && passwordInput) {
     });
 }
 
-const toggleConfirmPassword = document.getElementById("toggleConfirmPassword");
-const confirmPasswordInput = document.getElementById("confirmPassword");
-
 if (toggleConfirmPassword && confirmPasswordInput) {
     toggleConfirmPassword.addEventListener("click", function () {
         const type = confirmPasswordInput.getAttribute("type") === "password" ? "text" : "password";
@@ -155,20 +154,20 @@ if (toggleConfirmPassword && confirmPasswordInput) {
     });
 }
 
-if (password && confirmPassword) {
-
+// Confirm Password Validation (Signup page)
+if (passwordInput && confirmPasswordInput) {
     function checkPassword() {
-        if (confirmPassword.value === "") {
-            confirmPassword.setCustomValidity("");
-        } else if (password.value !== confirmPassword.value) {
-            confirmPassword.setCustomValidity("Passwords do not match!");
+        if (confirmPasswordInput.value === "") {
+            confirmPasswordInput.setCustomValidity("");
+        } else if (passwordInput.value !== confirmPasswordInput.value) {
+            confirmPasswordInput.setCustomValidity("Passwords do not match!");
         } else {
-            confirmPassword.setCustomValidity("");
+            confirmPasswordInput.setCustomValidity("");
         }
     }
 
-    password.addEventListener("input", checkPassword);
-    confirmPassword.addEventListener("input", checkPassword);
+    passwordInput.addEventListener("input", checkPassword);
+    confirmPasswordInput.addEventListener("input", checkPassword);
 }
 
 document.addEventListener("submit", function (e) {
