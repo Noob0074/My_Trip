@@ -57,21 +57,25 @@
                     </div>
 
                     <!-- Password -->
-                    <div class="mb-2">
+                    <div class="mb-2 position-relative">
                         <label for="password" class="form-label fw-semibold mb-1">
                             Password
                         </label>
                         <input type="password" class="form-control" id="password" name="password"
                             placeholder="Enter your password" pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&amp;])[A-Za-z\d@$!%*?&amp;]{8,}" required>
+                        <i class="fa-solid fa-eye position-absolute" id="togglePassword"
+                           style="right: 15px; top: 38px; cursor: pointer; color: #6c757d;"></i>
                     </div>
 
                     <!-- Confirm Password -->
-                    <div class="mb-3">
+                    <div class="mb-3 position-relative">
                         <label for="confirmPassword" class="form-label fw-semibold mb-1">
                             Confirm Password
                         </label>
                         <input type="password" class="form-control" id="confirmPassword" name="confirmPassword"
                             placeholder="Confirm your password" required>
+                        <i class="fa-solid fa-eye position-absolute" id="toggleConfirmPassword"
+                           style="right: 15px; top: 40px; cursor: pointer; color: #6c757d;"></i>
                     </div>
 
                     <!-- Signup Button -->
