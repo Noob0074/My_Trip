@@ -108,7 +108,7 @@
                                 <!-- REVIEW SECTION -->
                                 <div>
 
-                                    <% if (currUser) { %>
+                                    
 
                                         <form action="/listings/<%= listing._id %>/reviews" method="POST" novalidate
                                             class="needs-validation">
@@ -162,7 +162,7 @@
 
                                         </form>
 
-                                        <% } %>
+                                       
 
                                             <% if (listing.reviews.length> 0) { %>
                                                 <h5>Reviews</h5>

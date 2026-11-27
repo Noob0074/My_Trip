@@ -18,7 +18,7 @@ module.exports.isValidObjectId = (req, res, next) => {
 module.exports.isLoggedIn = (req, res, next) => {
     if (!req.isAuthenticated()) {
         req.session.redirectUrl = req.originalUrl; // Store the original
-        req.flash("error", "You must be logged in to view this page!");
+        req.flash("error", "You must be logged in !");
         return res.redirect("/user/login");
     }
 
