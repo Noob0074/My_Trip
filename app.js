@@ -68,6 +68,7 @@ const sessionOptions = {
 };
 
 //session
+app.set('trust proxy', 1);
 app.use(session(sessionOptions));
 //passport
 app.use(passport.initialize());
