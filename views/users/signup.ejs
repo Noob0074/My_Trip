@@ -62,7 +62,10 @@
                             Password
                         </label>
                         <input type="password" class="form-control" id="password" name="password"
-                            placeholder="Enter your password" pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&amp;])[A-Za-z\d@$!%*?&amp;]{8,}" required>
+                            placeholder="Enter your password"
+                            pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&amp;_])[A-Za-z\d@$!%*?&amp;_]{8,}"
+                            title="Password must contain at least one uppercase, one lowercase, one number, and one special character (@$!%*?&_)."
+                            required>
                         <i class="fa-solid fa-eye position-absolute" id="togglePassword"
                            style="right: 15px; top: 38px; cursor: pointer; color: #6c757d;"></i>
                     </div>
