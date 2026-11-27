@@ -1,0 +1,200 @@
+
+<% layout("layouts/boilerplate") %>
+
+<!-- HERO SECTION -->
+<section class="container mt-4">
+    <div class="home-banner">
+        <div class="banner-content">
+            <span class="banner-tag">DISCOVER YOUR NEXT GETAWAY</span>
+
+            <h1>Find your perfect<br>place to <span>stay.</span></h1>
+
+            <p>
+                From cozy apartments to luxurious villas,
+                discover places that make every journey special.
+            </p>
+
+            <a href="/listings" class="explore-btn">
+                Explore stays <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+
+<!-- CATEGORY SECTION -->
+<section class="container home-section">
+
+    <div class="home-heading">
+        <div>
+            <span class="home-subtitle">EXPLORE</span>
+            <h2>Explore by category</h2>
+            <p>Find a stay that matches your travel style.</p>
+        </div>
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-6 col-md-3">
+            <a href="/listings" class="category-item">
+                <img src="https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?w=600"
+                    alt="Beach house">
+                <h5>Beach Houses</h5>
+            </a>
+        </div>
+
+        <div class="col-6 col-md-3">
+            <a href="/listings" class="category-item">
+                <img src="https://images.unsplash.com/photo-1518780664697-55e3ad937233?w=600"
+                    alt="Mountain cabin">
+                <h5>Cabins</h5>
+            </a>
+        </div>
+
+        <div class="col-6 col-md-3">
+            <a href="/listings" class="category-item">
+                <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=600"
+                    alt="Luxury villa">
+                <h5>Luxury Villas</h5>
+            </a>
+        </div>
+
+        <div class="col-6 col-md-3">
+            <a href="/listings" class="category-item">
+                <img src="https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?w=600"
+                    alt="Countryside home">
+                <h5>Nature Stays</h5>
+            </a>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- FEATURED LISTINGS -->
+<section class="featured-area">
+    <div class="container">
+
+        <div class="home-heading">
+            <div>
+                <span class="home-subtitle">HANDPICKED FOR YOU</span>
+                <h2>Popular stays</h2>
+                <p>Discover beautiful places loved by travelers.</p>
+            </div>
+
+            <a href="/listings" class="see-all">
+                View all <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+
+        <div class="row g-4">
+
+            <% if (listings && listings.length > 0) { %>
+
+                <% listings.slice(0, 8).forEach(listing => { %>
+
+                    <div class="col-sm-6 col-lg-3">
+                        <a href="/listings/<%= listing._id %>"
+                            class="property-card">
+
+                            <div class="property-image">
+                                <img src="<%= listing.images[0].url %>"
+                                    alt="<%= listing.title %>" loading="lazy">
+
+                            </div>
+
+                            <div class="property-details">
+                                <h5><%= listing.title %></h5>
+
+                                <p>
+                                    <i class="fa-solid fa-location-dot"></i>
+                                    <%= listing.location || "Beautiful destination" %>
+                                </p>
+
+                                <div class="property-price">
+                                    <strong>
+                                        &#8377;<%= listing.price.toLocaleString("en-IN") %>
+                                    </strong>
+                                    <span>/ night</span>
+                                </div>
+                            </div>
+
+                        </a>
+                    </div>
+
+                <% }) %>
+
+            <% } else { %>
+
+                <div class="col-12 text-center py-5">
+                    <h5>No properties available yet.</h5>
+                    <a href="/listings/new" class="btn btn-dark mt-2">
+                        Add your first listing
+                    </a>
+                </div>
+
+            <% } %>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- PROMOTIONAL SECTION -->
+<section class="container home-promo-section">
+    <div class="promo-banner">
+
+        <div class="promo-content">
+            <span class="home-subtitle">SHARE YOUR SPACE</span>
+
+            <h2>Have a beautiful place?</h2>
+
+            <p>
+                Turn your property into someone's favorite
+                holiday destination. Start hosting today!
+            </p>
+
+            <a href="/listings/new" class="promo-btn">
+                Become a host <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+
+        <div class="promo-image">
+            <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=900"
+                alt="Beautiful property interior">
+        </div>
+
+    </div>
+</section>
+
+
+<!-- BOTTOM FEATURES -->
+<section class="container home-features">
+    <div class="row g-4">
+
+        <div class="col-md-4">
+            <div class="feature-item">
+                <i class="fa-solid fa-house"></i>
+                <h5>Unique properties</h5>
+                <p>Discover amazing places for every kind of journey.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="feature-item">
+                <i class="fa-solid fa-wallet"></i>
+                <h5>Comfortable stays</h5>
+                <p>Find the perfect balance of comfort and value.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="feature-item">
+                <i class="fa-solid fa-heart"></i>
+                <h5>Memorable experiences</h5>
+                <p>Make every trip special with the right place to stay.</p>
+            </div>
+        </div>
+
+    </div>
+</section>

@@ -1,0 +1,122 @@
+<% layout("layouts/boilerplate") %>
+    <h3>All Listings</h3>
+    <hr>
+
+    <div class="container">
+        <div class="row">
+
+            <div class="mb-4">
+                <!-- Filters collapse by default on phones and remain open on larger screens. -->
+                <button class="btn btn-outline-dark w-100 d-md-none mb-2" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#listingFilters"
+                    aria-expanded="false" aria-controls="listingFilters">
+                    <i class="fa-solid fa-sliders me-2"></i>Filters & sorting
+                </button>
+
+                <div class="collapse d-md-block" id="listingFilters">
+                    <form action="/listings" method="GET" class="filter-bar mb-2">
+
+                <div class="row g-3 align-items-end">
+
+                    <!-- Location -->
+                    <div class="col-md-3">
+                        <label class="form-label">Location</label>
+                        <input type="text" name="location" class="form-control" placeholder="Search location"
+                            value="<%= filters?.location || '' %>">
+                    </div>
+
+                    <!-- Minimum Price -->
+                    <div class="col-md-2">
+                        <label class="form-label">Min Price</label>
+                        <input type="number" name="minPrice" class="form-control" placeholder="₹ Min"
+                            value="<%= filters?.minPrice || '' %>">
+                    </div>
+
+                    <!-- Maximum Price -->
+                    <div class="col-md-2">
+                        <label class="form-label">Max Price</label>
+                        <input type="number" name="maxPrice" class="form-control" placeholder="₹ Max"
+                            value="<%= filters?.maxPrice || '' %>">
+                    </div>
+
+                    <!-- Sorting -->
+                    <div class="col-md-3">
+                        <label class="form-label">Sort By</label>
+                        <select name="sort" class="form-select">
+                            <option value="" <%=filters.sort==="" ? "selected" : "" %>>Recommended</option>
+                            <option value="low" <%=filters.sort==="low" ? "selected" : "" %>>Price: Low to High</option>
+                            <option value="high" <%=filters.sort==="high" ? "selected" : "" %>>Price: High to Low
+                            </option>
+                        </select>
+                    </div>
+
+                    <!-- Buttons -->
+                    <div class="col-md-2 d-flex gap-2">
+                        <button class="btn btn-dark w-100" type="submit">
+                            Filter
+                        </button>
+
+                        <a href="/listings" class="btn btn-outline-secondary">
+                            Reset
+                        </a>
+                    </div>
+
+                    </div>
+
+                    </form>
+                </div>
+            </div>
+
+
+            <% for (let listing of allListings) { %>
+
+                <div class="col-12 col-sm-6 col-md-4 col-lg-3 mb-4">
+
+                    <a href="/listings/<%= listing._id %>" class="text-decoration-none text-dark property-card">
+
+                        <div class="card h-100 listing-card">
+
+                            <div class="property-image mb-3">
+                                <img src="<%= listing.images[0].url %>" alt="<%= listing.title %>"
+                                    style="object-fit: cover;" loading="lazy">
+                            </div>
+                            <div class="card-img-overlay"></div>
+
+                            <div class="card-body property-details">
+
+                                <h5 class="card-title">
+                                    <b>
+                                        <%= listing.title %>
+                                    </b>
+                                </h5>
+
+                                <p class="card-text text-secondary">
+                                    <%= listing.description %>
+                                </p>
+
+                                <p class="card-text text-secondary">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                    <%= listing.location || "Beautiful destination" %>, <%= listing.country %>
+                                </p>
+
+                                <small class="text-dark">
+                                    <b>
+                                        &#x20B9;
+                                        <%= listing.price.toLocaleString("en-IN") %>
+                                        <span class="text-muted">
+                                        / night
+                                    </span>
+                                    </b>
+                                </small>
+
+                            </div>
+                        </div>
+
+                    </a>
+
+                </div>
+
+                <% } %>
+
+        </div>
+    </div>

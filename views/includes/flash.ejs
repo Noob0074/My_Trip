@@ -1,0 +1,13 @@
+<% if(success && success.length > 0) { %>
+  <div class="alert alert-success custom-alert" role="alert">
+    <strong><%= success[0] %></strong>
+    <button type="button" class="btn-close"></button>
+  </div>
+<% } %>
+
+<% if(error && error.length > 0) { %>
+  <div class="alert alert-danger custom-alert" role="alert">
+    <strong><%= error[0] %></strong>
+    <button type="button" class="btn-close"></button>
+  </div>
+<% } %>

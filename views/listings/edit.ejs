@@ -1,0 +1,193 @@
+
+<% layout("layouts/boilerplate") %>
+
+<div class="container mt-2">
+    <div class="row">
+        <div class="col-md-8 mx-auto">
+
+            <h3>Edit Listing</h3>
+            <hr>
+
+            <form method="POST"
+                  action="/listings/<%= listing._id %>?_method=PUT"
+                  novalidate
+                  class="needs-validation"
+                  enctype="multipart/form-data">
+
+                <!-- Title -->
+                <div class="mb-3">
+                    <label for="title" class="form-label">Title</label>
+                    <input type="text"
+                           name="listing[title]"
+                           id="title"
+                           class="form-control"
+                           placeholder="Enter Title"
+                           value="<%= listing.title %>"
+                           required>
+                </div>
+
+                <!-- Description -->
+                <div class="mb-3">
+                    <label for="description" class="form-label">Description</label>
+                    <textarea name="listing[description]"
+                              id="description"
+                              class="form-control"
+                              placeholder="Enter Description"
+                              rows="4"
+                              required><%= listing.description %></textarea>
+                </div>
+
+                <!-- Existing Images -->
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Current Images</label>
+
+                    <% if (listing.images && listing.images.length > 0) { %>
+
+                        <div class="edit-gallery">
+
+                            <% listing.images.forEach((image, index) => { %>
+
+                                <div class="edit-gallery-item">
+
+                                    <img src="<%= image.url %>"
+                                         alt="<%= listing.title %>" loading="lazy">
+
+                                    <div class="form-check mt-2">
+                                        <input type="checkbox"
+                                               class="form-check-input"
+                                               name="deleteImages"
+                                               value="<%= image.filename %>"
+                                               id="deleteImage<%= index %>">
+
+                                        <label class="form-check-label text-danger small"
+                                               for="deleteImage<%= index %>">
+                                            Remove image
+                                        </label>
+                                    </div>
+
+                                </div>
+
+                            <% }) %>
+
+                        </div>
+
+                    <% } else { %>
+
+                        <p class="text-muted">No images uploaded.</p>
+
+                    <% } %>
+                </div>
+
+                <!-- Upload New Images -->
+                <div class="mb-3">
+                    <label for="image" class="form-label">Upload New Images</label>
+
+                    <input type="file"
+                           name="listing[images]"
+                           id="image"
+                           class="form-control"
+                           accept="image/*"
+                           multiple>
+                    <small class="text-muted">
+                        You can select multiple images.
+                    </small>
+                </div>
+
+                <!-- Price and Country -->
+                <div class="row">
+
+                    <!-- Price -->
+                    <div class="col-md-6 mb-3">
+                        <label for="price" class="form-label">Price</label>
+
+                        <input type="number"
+                               name="listing[price]"
+                               id="price"
+                               class="form-control"
+                               placeholder="Enter Price"
+                               value="<%= listing.price %>"
+                               required>
+                    </div>
+
+                    <!-- Country -->
+                    <div class="col-md-6 mb-3">
+                        <label for="country" class="form-label">Select Country</label>
+
+                        <select name="listing[country]"
+                                id="country"
+                                class="form-select"
+                                required>
+
+                            <option value="">-- Select Country --</option>
+
+                            <option value="India" <%= listing.country === "India" ? "selected" : "" %>>
+                                India
+                            </option>
+
+                            <option value="United States" <%= listing.country === "United States" ? "selected" : "" %>>
+                                United States
+                            </option>
+
+                            <option value="United Kingdom" <%= listing.country === "United Kingdom" ? "selected" : "" %>>
+                                United Kingdom
+                            </option>
+
+                            <option value="Canada" <%= listing.country === "Canada" ? "selected" : "" %>>
+                                Canada
+                            </option>
+
+                            <option value="Australia" <%= listing.country === "Australia" ? "selected" : "" %>>
+                                Australia
+                            </option>
+
+                            <option value="Germany" <%= listing.country === "Germany" ? "selected" : "" %>>
+                                Germany
+                            </option>
+
+                            <option value="France" <%= listing.country === "France" ? "selected" : "" %>>
+                                France
+                            </option>
+
+                            <option value="Japan" <%= listing.country === "Japan" ? "selected" : "" %>>
+                                Japan
+                            </option>
+
+                            <option value="China" <%= listing.country === "China" ? "selected" : "" %>>
+                                China
+                            </option>
+
+                            <option value="Brazil" <%= listing.country === "Brazil" ? "selected" : "" %>>
+                                Brazil
+                            </option>
+
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Location -->
+                <div class="mb-3">
+                    <label for="location" class="form-label">Location</label>
+
+                    <input type="text"
+                           name="listing[location]"
+                           id="location"
+                           class="form-control"
+                           placeholder="Enter Location"
+                           value="<%= listing.location %>"
+                           required>
+                </div>
+
+                <br>
+
+                <!-- Submit -->
+                <button type="submit" class="btn btn-dark edt-btn">
+                    Update Listing
+                </button>
+
+                <br><br>
+
+            </form>
+
+        </div>
+    </div>
+</div>

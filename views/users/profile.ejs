@@ -1,0 +1,256 @@
+
+<% layout("layouts/boilerplate") %>
+
+<div class="container mt-3 mb-5">
+
+    <!-- USER PROFILE -->
+    <div class="profile-header mb-5">
+        <div class="profile-info d-flex justify-content-between align-items-center flex-wrap gap-3">
+
+            <!-- PROFILE INFO -->
+            <div class="d-flex align-items-center gap-3">
+
+                <div class="profile-avatar">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+
+                <div>
+                    <h2 class="mb-1"><%= user.username %></h2>
+
+                    <p class="text-muted mb-1">
+                        <%= user.email %>
+                    </p>
+
+                    <p class="text-muted mb-0">
+                        
+                        <%= listings.length %> Listings
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- LOGOUT BUTTON RIGHT SIDE -->
+            <div class="ms-auto">
+                <form action="/user/logout" method="GET">
+                    <button type="submit" class="btn btn-danger btn-logout">
+                        <i class="fa-solid fa-right-from-bracket me-1"></i>
+                        Logout
+                    </button>
+                </form>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- USER LISTINGS -->
+    <section class="mb-5">
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h3>Your Listings</h3>
+        </div>
+
+        <% if (listings.length > 0) { %>
+
+            <div class="row row-cols-lg-3 row-cols-md-2 row-cols-1 g-4">
+
+                <% listings.forEach(listing => { %>
+
+                    <div class="col">
+
+                        <div class="listing-card">
+
+                            <a href="/listings/<%= listing._id %>">
+
+                                <div class="listing-image-wrapper">
+
+                                    <img
+                                        src="<%= listing.images && listing.images.length > 0 ? listing.images[0].url : '/images/default.jpg' %>"
+                                        alt="<%= listing.title %>"
+                                        class="listing-image js-fallback-image"
+                                        loading="lazy"
+                                    >
+
+                                </div>
+
+                            </a>
+
+                            <div class="listing-card-body">
+
+                                <h5 class="listing-title">
+                                    <%= listing.title %>
+                                </h5>
+
+                                <p class="listing-location text-muted">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                    <%= listing.location %>
+                                </p>
+
+                                <p class="listing-price">
+                                    &#8377;
+                                    <%= listing.price.toLocaleString("en-IN") %>
+
+                                    <span class="text-muted">
+                                        / night
+                                    </span>
+                                </p>
+
+                                <a
+                                    href="/listings/<%= listing._id %>"
+                                    class="btn btn-outline-dark btn-sm"
+                                >
+                                    View Listing
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                <% }); %>
+
+            </div>
+
+        <% } else { %>
+
+            <div class="empty-state">
+
+                <i class="fa-solid fa-house fa-2x mb-3"></i>
+
+                <h5>No listings yet</h5>
+
+                <p class="text-muted">
+                    Your listings will appear here.
+                </p>
+
+            </div>
+
+        <% } %>
+
+    </section>
+
+
+    <!-- USER REVIEWS -->
+    <section>
+
+        <!-- REVIEWS HEADER + SORT -->
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+
+            <h3 class="mb-0">Your Reviews</h3>
+
+            <% if (reviews.length > 0) { %>
+
+                <div class="d-flex align-items-center gap-2">
+
+                    <label for="reviewSort" class="text-muted mb-0">
+                        <i class="fa-solid fa-sort me-1"></i>
+                        Sort:
+                    </label>
+
+                    <select id="reviewSort" class="form-select form-select-sm" style="width: 170px;">
+
+                        <option value="newest">
+                            Newest First
+                        </option>
+
+                        <option value="oldest">
+                            Oldest First
+                        </option>
+
+                    </select>
+
+                </div>
+
+            <% } %>
+
+        </div>
+
+
+        <% if (reviews.length > 0) { %>
+
+            <div class="reviews-container" id="reviewsContainer">
+
+                <% reviews.forEach(review => { %>
+
+                    <div
+                        class="review-card mb-3"
+                        data-created="<%= review.createdAt ? new Date(review.createdAt).getTime() : 0 %>"
+                    >
+
+                        <div class="d-flex justify-content-between align-items-start flex-wrap gap-3">
+
+                            <div class="flex-grow-1">
+
+                                <!-- STARS -->
+                                <div class="review-stars mb-2">
+
+                                    <% for(let i = 0; i < review.rating; i++) { %>
+
+                                        <i class="fa-solid fa-star"></i>
+
+                                    <% } %>
+
+                                </div>
+
+                                <!-- COMMENT -->
+                                <p class="review-comment mb-2">
+                                    <%= review.comment %>
+                                </p>
+
+                                <!-- REVIEW DATE -->
+                                <small class="text-muted">
+
+                                    <i class="fa-regular fa-clock me-1"></i>
+
+                                    <% if (review.createdAt) { %>
+
+                                        <%= new Date(review.createdAt).toLocaleDateString("en-IN", {
+                                            day: "numeric",
+                                            month: "short",
+                                            year: "numeric"
+                                        }) %>
+
+                                    <% } else { %>
+
+                                        Date unavailable
+
+                                    <% } %>
+
+                                </small>
+
+                            </div>
+
+
+                           
+
+                        </div>
+
+                    </div>
+
+                <% }); %>
+
+            </div>
+
+
+        <% } else { %>
+
+            <div class="empty-state">
+
+                <i class="fa-regular fa-comment fa-2x mb-3"></i>
+
+                <h5>No reviews yet</h5>
+
+                <p class="text-muted">
+                    Reviews you write will appear here.
+                </p>
+
+            </div>
+
+        <% } %>
+
+    </section>
+
+</div>
+
+
