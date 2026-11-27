@@ -45,22 +45,6 @@ app.use(helmet({
     },
 }));
 
-// Limits repeated login and signup attempts from one IP address.
-const authLimiter = rateLimit({
-    windowMs: 15 * 60 * 1000,
-    limit: 5,
-    standardHeaders: "draft-8",
-    legacyHeaders: false,
-    message: "Too many authentication attempts. Please try again in 15 minutes.",
-    handler: (req, res, next, options) => {
-        req.flash("error", options.message);
-        const redirectUrl = req.originalUrl.includes("signup") ? "/user/signup" : "/user/login";
-        res.redirect(redirectUrl);
-    }
-});
-app.use("/user/signup", authLimiter);
-app.use("/user/login", authLimiter);
-
 // Persist sessions in MongoDB so login sessions survive server restarts and work across instances.
 const sessionOptions = {
     store: MongoStore.create({
@@ -93,8 +77,25 @@ passport.use(new LocalStrategy(User.authenticate()));
 passport.serializeUser(User.serializeUser());
 passport.deserializeUser(User.deserializeUser());
 
-//flash
-app.use(flash())
+// Flash must be registered before the limiter so its handler can redirect with a message.
+app.use(flash());
+
+// Limits repeated login and signup attempts without returning a raw error page.
+const authLimiter = rateLimit({
+    windowMs: 30 * 60 * 1000,
+    limit: 10,
+    standardHeaders: "draft-8",
+    legacyHeaders: false,
+    message: "Too many authentication attempts. Please try again in 30 minutes.",
+    handler: (req, res, next, options) => {
+        req.flash("error", options.message);
+        const redirectUrl = req.path.includes("signup") ? "/user/signup" : "/user/login";
+        return res.redirect(redirectUrl);
+    },
+});
+app.use("/user/signup", authLimiter);
+app.use("/user/login", authLimiter);
+
 app.use((req, res, next) => {
     res.locals.success = req.flash("success");
     res.locals.error = req.flash("error");

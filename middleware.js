@@ -94,7 +94,7 @@ module.exports.validateUser = (req, res, next) => {
 
     if (error) {
         req.flash("error", error.details[0].message);
-        return res.redirect("/signup");
+        return res.redirect("/user/signup");
     }
 
     next();
